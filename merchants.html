@@ -1,0 +1,81 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Foods Win Win — Comercios</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="row">
+      <a class="icon-btn" href="index.html">←</a>
+      <div class="brand"><div class="logo">WW</div><div>Panel de Comercios</div></div>
+      <a class="icon-btn" href="checkout.html">🛒 <span data-cart-badge></span></a>
+    </div>
+  </header>
+
+  <div class="container" style="max-width:980px;margin:0 auto;padding:16px;display:grid;gap:16px">
+    <div class="card">
+      <div class="content">
+        <strong>Publicar productos próximos a vencer (2 pasos)</strong>
+        <form id="merchant-form" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end">
+          <label style="display:grid;gap:6px">Nombre
+            <input name="name" required placeholder="Leche entera 1L" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Categoría
+            <input name="cat" required placeholder="Lácteos" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Antes ($)
+            <input name="oldPrice" type="number" required min="1" placeholder="1800" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Ahora ($)
+            <input name="price" type="number" required min="1" placeholder="1290" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Cantidad
+            <input name="qty" type="number" required min="1" placeholder="10" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Vence
+            <input name="expiry" type="date" required style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Comercio
+            <input name="shop" placeholder="Mi Comercio" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <label style="display:grid;gap:6px">Icono
+            <input name="emoji" placeholder="🥖" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfffd"/>
+          </label>
+          <button class="btn" type="submit" style="grid-column:1/-1">Cargar producto</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="content">
+        <strong>Inventario</strong>
+        <table class="table">
+          <thead><tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Descuento</th><th>Vence</th><th></th></tr></thead>
+          <tbody data-merchant-list></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="content">
+        <strong>Recupero de valor (ventas confirmadas)</strong>
+        <canvas id="recoveryChart" style="width:100%;height:220px"></canvas>
+        <p style="color:#577568">Se calcula con la diferencia “antes - ahora” por cantidad de cada artículo confirmado en checkout.</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html">🏠</a>
+    <a href="booking.html">📍</a>
+    <a href="checkout.html">🛒</a>
+    <a href="merchants.html">🏪</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
